@@ -11,6 +11,13 @@ Les prix mélangent **toutes les langues et tous les états** des cartes.
 | `manifest.json` | date du dernier fichier, jours archivés, taille des paquets |
 | `latest.json` | tous les chiffres du jour, en euros (`fields` donne l'ordre) |
 | `history/<idProduct ÷ 200, arrondi en dessous>.json` | tendance de chaque jour, en centimes ; `t` : version classique, `h` : reverse ; 0 : pas de prix |
+| `estimates/<même numéro>.json` | prix **estimés** avant le 9 septembre 2026, un par semaine, même format |
+
+`estimates/` n'est pas un relevé : c'est la tendance du marché américain (TCGplayer, archives de
+[TCGCSV](https://tcgcsv.com/)), convertie en euros et recalée sur Cardmarket, d'après l'archive et deux fichiers plus anciens
+gardés par archive.org (30 décembre 2024 et 17 juin 2026). Cartes à 2 € et plus et produits scellés. En cachant le fichier de
+2024 au calcul, l'écart médian ce jour-là est de 24 % pour les produits et de 48 % pour les cartes. Numéros reliés grâce à
+[TCGdex](https://github.com/tcgdex/cards-database) (MIT). Fabriqué une fois par `scripts/estimates.py`.
 
 `days/` garde un fichier par jour. Certains jours manquent : Cardmarket n'a rien publié, ou aucune copie n'a été trouvée.
 

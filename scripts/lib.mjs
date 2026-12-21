@@ -5,6 +5,8 @@ export const SOURCE = 'https://downloads.s3.cardmarket.com/productCatalog/priceG
 /** Produits par paquet d'historique : une extension tient dans un ou deux paquets (ses numéros se suivent). */
 export const SHARD = 200;
 export const FIELDS = ['idProduct', 'trend', 'avg1', 'avg7', 'avg30', 'low', 'trend-holo', 'avg1-holo', 'avg7-holo', 'avg30-holo', 'low-holo'];
+/** À changer quand estimates/ est refait : les applis relisent alors ces paquets. */
+export const ESTIMATES = 1;
 const SINGLES = 51, COINS = 1017;
 
 /** 0 veut dire « pas de prix » chez Cardmarket. */
@@ -82,10 +84,14 @@ export function buildSite(root, out) {
     for (const [id, series] of products) p[id] = Object.fromEntries(Object.entries(series).map(([k, v]) => [k, Array.from(v)]));
     fs.writeFileSync(path.join(out, 'history', `${key}.json`), JSON.stringify({ days, p }));
   }
+  // Prix estimés d'avant l'archive (scripts/estimates.py), tels quels.
+  const estimates = path.join(root, 'estimates');
+  const estimated = fs.existsSync(estimates);
+  if (estimated) fs.cpSync(estimates, path.join(out, 'estimates'), { recursive: true });
   fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(latest));
   fs.writeFileSync(
     path.join(out, 'manifest.json'),
-    JSON.stringify({ version: 1, createdAt: latest.createdAt, lastModified: latest.lastModified, shard: SHARD, days }),
+    JSON.stringify({ version: 1, createdAt: latest.createdAt, lastModified: latest.lastModified, shard: SHARD, days, ...(estimated && { estimates: ESTIMATES }) }),
   );
   return { days: days.length, shards: shards.size };
 }

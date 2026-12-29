@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "date": "2026-12-29T17:06:43Z",
+ "files": {
+  "pokepedia_fr.json": {
+   "sha256": "cfdbc4afb07761f6ae2b5465e136e590507a7282f59547944c07b8f5be9c7da8",
+   "size": 152233
+  },
+  "fallback_images.json": {
+   "sha256": "62b2c822ae6544424a10f23d6c9aca57cba6994ad6831957a4c5dfd8abc596b9",
+   "size": 3926
+  },
+  "sealed_catalog.json": {
+   "sha256": "f6562ebeb1e1ea133e5add1b9e9761859fb536a42755189a219720ef8c276839",
+   "size": 182184
+  },
+  "set_codes.json": {
+   "sha256": "05b2f1693c3439999b4dcc88d2f45caf28148db5d3f4a3450ee0b50dac67a8a8",
+   "size": 6191
+  },
+  "release_dates.json": {
+   "sha256": "babbe895bcb62555f519c4e880e60e06273b14f90717da7547768ab2362571f6",
+   "size": 5055
+  }
+ }
+}

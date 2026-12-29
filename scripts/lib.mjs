@@ -88,6 +88,9 @@ export function buildSite(root, out) {
   const estimates = path.join(root, 'estimates');
   const estimated = fs.existsSync(estimates);
   if (estimated) fs.cpSync(estimates, path.join(out, 'estimates'), { recursive: true });
+  // Catalogue des extensions (scripts/catalogue/), tel quel.
+  const catalogue = path.join(root, 'catalogue');
+  if (fs.existsSync(catalogue)) fs.cpSync(catalogue, path.join(out, 'catalogue'), { recursive: true });
   fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify(latest));
   fs.writeFileSync(
     path.join(out, 'manifest.json'),

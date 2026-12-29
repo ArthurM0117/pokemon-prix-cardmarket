@@ -1,0 +1,936 @@
+{
+ "151": [
+  "sv03.5"
+ ],
+ "30C": [
+  "30th",
+  "30th-c"
+ ],
+ "AIF": [
+  "sm10"
+ ],
+ "AMJ": [
+  "dp5"
+ ],
+ "AOR": [
+  "xy7"
+ ],
+ "AQ": [
+  "ecard2"
+ ],
+ "AQU": [
+  "ecard2"
+ ],
+ "ASC": [
+  "me02.5"
+ ],
+ "ASR": [
+  "swsh10"
+ ],
+ "ASR:TG": [
+  "swsh10tg"
+ ],
+ "BAK": [
+  "xy0"
+ ],
+ "BAS": [
+  "base1"
+ ],
+ "BCR": [
+  "bw7"
+ ],
+ "BKP": [
+  "xy9"
+ ],
+ "BKT": [
+  "xy8"
+ ],
+ "BLK": [
+  "sv10.5b"
+ ],
+ "BLW": [
+  "bw1"
+ ],
+ "BRS": [
+  "swsh9"
+ ],
+ "BRS:TG": [
+  "swsh9tg"
+ ],
+ "BRU": [
+  "tk-xy-n"
+ ],
+ "BS": [
+  "base1"
+ ],
+ "BST": [
+  "swsh5"
+ ],
+ "BUS": [
+  "sm3"
+ ],
+ "BWP": [
+  "bwp"
+ ],
+ "CDL": [
+  "ex12"
+ ],
+ "CDR": [
+  "dv1",
+  "swsh2"
+ ],
+ "CEC": [
+  "sm12"
+ ],
+ "CEL": [
+  "cel25"
+ ],
+ "CEL:CC": [
+  "cel25cc"
+ ],
+ "CES": [
+  "sm7"
+ ],
+ "CG": [
+  "ex14"
+ ],
+ "CIN": [
+  "sm4"
+ ],
+ "COL": [
+  "col1"
+ ],
+ "CPA": [
+  "swsh3.5"
+ ],
+ "CRE": [
+  "swsh6"
+ ],
+ "CRI": [
+  "me04"
+ ],
+ "CRU": [
+  "xy6"
+ ],
+ "CRZ": [
+  "swsh12.5"
+ ],
+ "CRZ:GG": [
+  "swsh12.5gg"
+ ],
+ "D&P": [
+  "dp1"
+ ],
+ "DAA": [
+  "swsh3"
+ ],
+ "DAS": [
+  "dp4"
+ ],
+ "DBD": [
+  "dc1"
+ ],
+ "DCH": [
+  "hgss2"
+ ],
+ "DCR": [
+  "dc1"
+ ],
+ "DDC": [
+  "sm9"
+ ],
+ "DDP": [
+  "sv04.5"
+ ],
+ "DEO": [
+  "ex8"
+ ],
+ "DET": [
+  "det1"
+ ],
+ "DEX": [
+  "bw5",
+  "bw6"
+ ],
+ "DF": [
+  "ex15"
+ ],
+ "DFU": [
+  "bw4"
+ ],
+ "DLR": [
+  "me06"
+ ],
+ "DOC": [
+  "sm115"
+ ],
+ "DP": [
+  "dp1"
+ ],
+ "DPI": [
+  "det1"
+ ],
+ "DR": [
+  "ex3"
+ ],
+ "DRA": [
+  "swsh4.5"
+ ],
+ "DRG": [
+  "ex3"
+ ],
+ "DRI": [
+  "sv10"
+ ],
+ "DRM": [
+  "sm7.5"
+ ],
+ "DRV": [
+  "dv1"
+ ],
+ "DRX": [
+  "bw6"
+ ],
+ "DS": [
+  "ex11"
+ ],
+ "DX": [
+  "ex8"
+ ],
+ "E&B": [
+  "swsh1"
+ ],
+ "E&V": [
+  "sv01"
+ ],
+ "EAP": [
+  "sv02"
+ ],
+ "ECO": [
+  "sm12"
+ ],
+ "EDL": [
+  "dp6"
+ ],
+ "EM": [
+  "ex9"
+ ],
+ "EME": [
+  "ex9"
+ ],
+ "EOB": [
+  "bw5"
+ ],
+ "EP": [
+  "bw2"
+ ],
+ "EPL": [
+  "bw10"
+ ],
+ "ESD": [
+  "ex11"
+ ],
+ "ETD": [
+  "sv08"
+ ],
+ "ETI": [
+  "xy2"
+ ],
+ "EVC": [
+  "swsh7"
+ ],
+ "EVO": [
+  "xy12"
+ ],
+ "EVS": [
+  "swsh7"
+ ],
+ "EX": [
+  "ecard1"
+ ],
+ "EXP": [
+  "ecard1"
+ ],
+ "FAN": [
+  "ex13"
+ ],
+ "FAP": [
+  "sv04"
+ ],
+ "FCH": [
+  "ex10"
+ ],
+ "FCO": [
+  "xy10"
+ ],
+ "FFI": [
+  "xy3"
+ ],
+ "FFR": [
+  "bw7"
+ ],
+ "FLF": [
+  "xy2"
+ ],
+ "FLI": [
+  "sm6"
+ ],
+ "FLO": [
+  "sv03"
+ ],
+ "FNE": [
+  "sv06.5"
+ ],
+ "FO": [
+  "base3"
+ ],
+ "FOS": [
+  "base3"
+ ],
+ "FST": [
+  "swsh8"
+ ],
+ "FTP": [
+  "sv05"
+ ],
+ "GAS": [
+  "sm2"
+ ],
+ "GDC": [
+  "ex14"
+ ],
+ "GDP": [
+  "ex16"
+ ],
+ "GE": [
+  "dp4"
+ ],
+ "GEN": [
+  "g1"
+ ],
+ "GPL": [
+  "bw9"
+ ],
+ "GRI": [
+  "sm2"
+ ],
+ "GRO": [
+  "tk-xy-w"
+ ],
+ "HER": [
+  "me02.5"
+ ],
+ "HES": [
+  "sm11"
+ ],
+ "HGS": [
+  "hgss1"
+ ],
+ "HIF": [
+  "sm115"
+ ],
+ "HL": [
+  "ex5"
+ ],
+ "HP": [
+  "ex13"
+ ],
+ "HS": [
+  "hgss1"
+ ],
+ "IDD": [
+  "xy10"
+ ],
+ "IDR": [
+  "ex15"
+ ],
+ "IMP": [
+  "xy8"
+ ],
+ "INC": [
+  "sm4"
+ ],
+ "IND": [
+  "hgss3"
+ ],
+ "JTG": [
+  "sv09"
+ ],
+ "JU": [
+  "base2"
+ ],
+ "JUN": [
+  "base2"
+ ],
+ "KDA": [
+  "tk-ex-latia"
+ ],
+ "KDL": [
+  "tk-ex-latio"
+ ],
+ "KSS": [
+  "xy0"
+ ],
+ "LA": [
+  "dp6"
+ ],
+ "LBR": [
+  "sm3.5"
+ ],
+ "LDL": [
+  "col1"
+ ],
+ "LEV": [
+  "tk-hs-g"
+ ],
+ "LM": [
+  "ex12"
+ ],
+ "LOR": [
+  "swsh11"
+ ],
+ "LOR:TG": [
+  "swsh11tg"
+ ],
+ "LOT": [
+  "sm8"
+ ],
+ "LOU": [
+  "ex5",
+  "tk-sm-l"
+ ],
+ "LTA": [
+  "tk-xy-latia"
+ ],
+ "LTS": [
+  "tk-xy-latio"
+ ],
+ "LUC": [
+  "tk-dp-l"
+ ],
+ "LUI": [
+  "sm6"
+ ],
+ "M&A": [
+  "ex4"
+ ],
+ "M11": [
+  "2011bw"
+ ],
+ "M12": [
+  "2012bw"
+ ],
+ "M14": [
+  "2014xy"
+ ],
+ "M15": [
+  "2015xy"
+ ],
+ "M16": [
+  "2016xy"
+ ],
+ "M17": [
+  "2017sm"
+ ],
+ "M21": [
+  "2021swsh"
+ ],
+ "M22": [
+  "2022swsh"
+ ],
+ "M23": [
+  "2023sv"
+ ],
+ "M24": [
+  "2024sv"
+ ],
+ "MA": [
+  "ex4"
+ ],
+ "MAN": [
+  "tk-dp-m"
+ ],
+ "MCD11": [
+  "2011bw"
+ ],
+ "MCD12": [
+  "2012bw"
+ ],
+ "MCD14": [
+  "2014xy"
+ ],
+ "MCD15": [
+  "2015xy"
+ ],
+ "MCD16": [
+  "2016xy"
+ ],
+ "MCD17": [
+  "2017sm"
+ ],
+ "MCD21": [
+  "2021swsh"
+ ],
+ "MCD22": [
+  "2022swsh"
+ ],
+ "MCD23": [
+  "2023sv"
+ ],
+ "MCD24": [
+  "2024sv"
+ ],
+ "MCR": [
+  "sv06"
+ ],
+ "MD": [
+  "dp5"
+ ],
+ "MDD": [
+  "sm7.5"
+ ],
+ "MEE": [
+  "mee"
+ ],
+ "MEG": [
+  "me01"
+ ],
+ "MEP": [
+  "mep"
+ ],
+ "MEW": [
+  "sv03.5"
+ ],
+ "MIN": [
+  "tk-bw-e"
+ ],
+ "MSQ": [
+  "dp3"
+ ],
+ "MT": [
+  "dp2"
+ ],
+ "N&B": [
+  "bw1"
+ ],
+ "N1": [
+  "neo1"
+ ],
+ "N2": [
+  "neo2"
+ ],
+ "N3": [
+  "neo3"
+ ],
+ "N4": [
+  "neo4"
+ ],
+ "NDS": [
+  "neo2"
+ ],
+ "NDT": [
+  "neo4"
+ ],
+ "NEG": [
+  "tk-ex-m"
+ ],
+ "NGS": [
+  "neo1"
+ ],
+ "NRE": [
+  "neo3"
+ ],
+ "NVI": [
+  "bw3"
+ ],
+ "NXD": [
+  "bw4"
+ ],
+ "NYM": [
+  "tk-xy-sy"
+ ],
+ "OAR": [
+  "sm3"
+ ],
+ "OBF": [
+  "sv03"
+ ],
+ "OFV": [
+  "xy11"
+ ],
+ "ORA": [
+  "xy7"
+ ],
+ "ORP": [
+  "swsh11",
+  "me03"
+ ],
+ "P01": [
+  "pop1"
+ ],
+ "P02": [
+  "pop2"
+ ],
+ "P03": [
+  "pop3"
+ ],
+ "P04": [
+  "pop4"
+ ],
+ "P07": [
+  "pop7"
+ ],
+ "P09": [
+  "pop9"
+ ],
+ "P1": [
+  "pop1"
+ ],
+ "P2": [
+  "pop2"
+ ],
+ "P3": [
+  "pop3"
+ ],
+ "P4": [
+  "pop4"
+ ],
+ "P7": [
+  "pop7"
+ ],
+ "P9": [
+  "pop9"
+ ],
+ "PAF": [
+  "sv04.5"
+ ],
+ "PAL": [
+  "sv02"
+ ],
+ "PAR": [
+  "sv04"
+ ],
+ "PBL": [
+  "me05"
+ ],
+ "PBW": [
+  "bwp"
+ ],
+ "PDF": [
+  "swsh8"
+ ],
+ "PEM": [
+  "bw2"
+ ],
+ "PFL": [
+  "me02"
+ ],
+ "PFU": [
+  "xy3"
+ ],
+ "PGO": [
+  "swsh10.5"
+ ],
+ "PHF": [
+  "xy4"
+ ],
+ "PK": [
+  "ex16"
+ ],
+ "PL": [
+  "pl1"
+ ],
+ "PLA": [
+  "pl1"
+ ],
+ "PLB": [
+  "bw10",
+  "tk-xy-p"
+ ],
+ "PLF": [
+  "bw9"
+ ],
+ "PLS": [
+  "bw8"
+ ],
+ "POR": [
+  "me03"
+ ],
+ "POS": [
+  "tk-ex-p"
+ ],
+ "PRC": [
+  "xy5"
+ ],
+ "PRE": [
+  "sv08.5"
+ ],
+ "PRI": [
+  "xy5"
+ ],
+ "PSM": [
+  "smp"
+ ],
+ "PXY": [
+  "xyp"
+ ],
+ "R&S": [
+  "ex1"
+ ],
+ "RAI": [
+  "tk-hs-r"
+ ],
+ "RAL": [
+  "tk-sm-r"
+ ],
+ "RCL": [
+  "swsh2"
+ ],
+ "REG": [
+  "swsh6"
+ ],
+ "REM": [
+  "pl2"
+ ],
+ "RFV": [
+  "ex6"
+ ],
+ "RG": [
+  "ex6"
+ ],
+ "RO": [
+  "base5"
+ ],
+ "ROC": [
+  "base5"
+ ],
+ "ROS": [
+  "xy6"
+ ],
+ "RR": [
+  "pl2"
+ ],
+ "RS": [
+  "ex1"
+ ],
+ "RUP": [
+  "xy9"
+ ],
+ "RVD": [
+  "sv10"
+ ],
+ "S&L": [
+  "sm1"
+ ],
+ "SCA": [
+  "tk-xy-b"
+ ],
+ "SCR": [
+  "sv07"
+ ],
+ "SF": [
+  "dp7"
+ ],
+ "SFA": [
+  "sv06.5"
+ ],
+ "SHF": [
+  "swsh4.5"
+ ],
+ "SHF:SV": [
+  "swsh4.5sv"
+ ],
+ "SIT": [
+  "swsh12"
+ ],
+ "SIT:TG": [
+  "swsh12tg"
+ ],
+ "SLG": [
+  "sm3.5"
+ ],
+ "SMP": [
+  "smp"
+ ],
+ "SS": [
+  "ex2"
+ ],
+ "SSH": [
+  "swsh1"
+ ],
+ "SSP": [
+  "sv08"
+ ],
+ "STA": [
+  "swsh9"
+ ],
+ "STA:TG": [
+  "swsh9tg"
+ ],
+ "STC": [
+  "swsh5"
+ ],
+ "STS": [
+  "xy11"
+ ],
+ "SUI": [
+  "tk-xy-su"
+ ],
+ "SUM": [
+  "sm1"
+ ],
+ "SV": [
+  "pl3"
+ ],
+ "SVE": [
+  "sve"
+ ],
+ "SVI": [
+  "sv01"
+ ],
+ "SVP": [
+  "svp"
+ ],
+ "SW": [
+  "dp3"
+ ],
+ "TAR": [
+  "swsh12"
+ ],
+ "TCE": [
+  "sm7"
+ ],
+ "TEF": [
+  "sv05"
+ ],
+ "TEM": [
+  "dp7",
+  "swsh3"
+ ],
+ "TES": [
+  "ex2"
+ ],
+ "TEU": [
+  "sm9"
+ ],
+ "TK10A": [
+  "tk-sm-r"
+ ],
+ "TK10L": [
+  "tk-sm-l"
+ ],
+ "TK1A": [
+  "tk-ex-latia"
+ ],
+ "TK1O": [
+  "tk-ex-latio"
+ ],
+ "TK2M": [
+  "tk-ex-m"
+ ],
+ "TK2P": [
+  "tk-ex-p"
+ ],
+ "TK3L": [
+  "tk-dp-l"
+ ],
+ "TK3M": [
+  "tk-dp-m"
+ ],
+ "TK4G": [
+  "tk-hs-g"
+ ],
+ "TK4R": [
+  "tk-hs-r"
+ ],
+ "TK5E": [
+  "tk-bw-e"
+ ],
+ "TK5Z": [
+  "tk-bw-z"
+ ],
+ "TK6N": [
+  "tk-xy-n"
+ ],
+ "TK6S": [
+  "tk-xy-sy"
+ ],
+ "TK7A": [
+  "tk-xy-b"
+ ],
+ "TK7B": [
+  "tk-xy-w"
+ ],
+ "TK8A": [
+  "tk-xy-latia"
+ ],
+ "TK8O": [
+  "tk-xy-latio"
+ ],
+ "TK9P": [
+  "tk-xy-p"
+ ],
+ "TK9S": [
+  "tk-xy-su"
+ ],
+ "TMY": [
+  "dp2"
+ ],
+ "TPD": [
+  "sm8"
+ ],
+ "TRI": [
+  "hgss4"
+ ],
+ "TWM": [
+  "sv06"
+ ],
+ "UF": [
+  "ex10"
+ ],
+ "UL": [
+  "hgss2"
+ ],
+ "UNB": [
+  "sm10"
+ ],
+ "UND": [
+  "hgss3"
+ ],
+ "UNM": [
+  "sm11"
+ ],
+ "UPR": [
+  "sm5"
+ ],
+ "VDM": [
+  "swsh3.5"
+ ],
+ "VIV": [
+  "swsh4"
+ ],
+ "VOL": [
+  "swsh4"
+ ],
+ "VSP": [
+  "xy4"
+ ],
+ "VSU": [
+  "pl3"
+ ],
+ "WHT": [
+  "sv10.5w"
+ ],
+ "XY": [
+  "xy1"
+ ],
+ "XYP": [
+  "xyp"
+ ],
+ "ZEN": [
+  "swsh12.5"
+ ],
+ "ZOR": [
+  "tk-bw-z"
+ ]
+}

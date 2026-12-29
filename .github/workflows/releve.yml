@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', '.github/workflows/**']
+    paths: ['scripts/*', '.github/workflows/releve.yml']
 
 permissions:
   contents: write

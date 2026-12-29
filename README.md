@@ -24,3 +24,25 @@ gardés par archive.org (30 décembre 2024 et 17 juin 2026). Cartes à 2 € et 
 Avant le 21 décembre 2026, les relevés viennent de
 [pokemon-price-data](https://github.com/ZyzyThePizi/pokemon-price-data) (licence MIT, voir `LICENSE-pokemon-price-data`)
 et de copies du fichier d'origine sur [archive.org](https://web.archive.org/).
+
+## Catalogue des extensions
+
+Chaque nuit aussi, `scripts/catalogue/` refait cinq listes pour les cartes et produits français, publiées dans
+`catalogue/` seulement si elles ont changé :
+
+| Fichier | Contenu |
+|---|---|
+| `manifest.json` | date de la dernière publication, empreinte SHA-256 et taille de chaque fichier |
+| `pokepedia_fr.json` | carte (numéro TCGdex) → scan français sur Poképédia, quand TCGdex n'en a pas |
+| `fallback_images.json` | `cards` : photo TCGplayer des cartes sans image ; `logos` : logo d'extension sur Poképédia |
+| `sealed_catalog.json` | produits scellés : numéro Cardmarket, type, boosters, photo TCGplayer, nom anglais, nom français, boosters par extension |
+| `set_codes.json` | code imprimé sur les cartes → extensions |
+| `release_dates.json` | date de sortie de chaque extension |
+
+Une liste illisible ou anormalement réduite n'est jamais publiée : les précédentes restent en ligne. Ce qu'une source ne
+donne plus (nom français, photo, nombre de boosters) est gardé.
+
+Sources : [TCGdex](https://tcgdex.dev/) (MIT), [Poképédia](https://www.pokepedia.fr/) (CC BY-NC-SA, liens seulement :
+aucune image n'est copiée ici), [TCGCSV](https://tcgcsv.com/), [PokéAPI](https://pokeapi.co/) et la liste publique des
+produits de Cardmarket. À la main : `python scripts/catalogue/scans.py <dossier>`, puis les autres, et
+`python scripts/catalogue/publier.py <dossier> catalogue`.

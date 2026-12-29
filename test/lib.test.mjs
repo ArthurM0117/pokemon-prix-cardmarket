@@ -37,7 +37,11 @@ test('historique par paquet, aligné sur les jours, 0 sans prix', () => {
   // Prix estimés : recopiés tels quels et annoncés.
   fs.mkdirSync(path.join(root, 'estimates'));
   fs.writeFileSync(path.join(root, 'estimates', '2.json'), '{"days":["2026-09-03"],"p":{"401":{"t":[900]}}}');
+  // Catalogue des extensions : fichiers publiés à côté des prix.
+  fs.mkdirSync(path.join(root, 'catalogue'));
+  fs.writeFileSync(path.join(root, 'catalogue', 'manifest.json'), '{"version":1}');
   assert.deepEqual(buildSite(root, out), { days: 2, shards: 2 });
+  assert.equal(fs.readFileSync(path.join(out, 'catalogue', 'manifest.json'), 'utf8'), '{"version":1}');
   const read = (f) => JSON.parse(fs.readFileSync(path.join(out, f), 'utf8'));
   assert.deepEqual(read('history/2.json'), {
     days: ['2026-12-19', '2026-12-21'],

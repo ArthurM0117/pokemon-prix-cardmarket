@@ -1,0 +1,76 @@
+# Chaque nuit : listes des extensions (scans français, images de secours, produits, codes, dates de sortie).
+name: Catalogue des extensions
+
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/catalogue/**', '.github/workflows/catalogue.yml']
+
+permissions: {}
+
+jobs:
+  # Lit des pages publiques, sans aucun droit d'écriture ici.
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 test/catalogue_test.py
+      - name: Fabriquer les listes
+        run: |
+          mkdir neuf
+          s=scripts/catalogue
+          lancer() { "${@:2}" > "$1.log" 2>&1 || { echo "::error::$1 a échoué"; touch echec; }; }
+          lancer codes python3 $s/codes.py neuf &
+          lancer dates python3 $s/dates.py neuf &
+          lancer produits python3 $s/produits.py neuf &
+          { lancer scans python3 $s/scans.py neuf; [ -e neuf/pokepedia_fr.json ] && lancer images python3 $s/images.py neuf; } &
+          wait
+          for f in *.log; do echo "::group::$f"; cat "$f"; echo "::endgroup::"; done
+          [ ! -e echec ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: listes
+          path: neuf
+          retention-days: 7
+
+  publier:
+    needs: fabriquer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    # Le même groupe que le relevé des prix : jamais deux envois en même temps.
+    concurrency:
+      group: releve
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: listes
+          path: neuf
+      - name: Contrôler et garder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/catalogue/publier.py neuf catalogue > changes.txt
+          cat changes.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          git add catalogue
+          if git diff --cached --quiet; then echo "Rien de nouveau" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          printf 'Catalogue du %s\n\n' "$(date -u +%F)" | cat - changes.txt | git commit -q -F -
+          git push
+          # Le relevé des prix refait tout le site, catalogue compris.
+          gh workflow run releve.yml

@@ -5,8 +5,10 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'scripts' / 'catalogue'))
+import produits  # noqa: E402
 from logos import meilleur_logo  # noqa: E402
 from publier import Refus, controler, fusionner, publier  # noqa: E402
 
@@ -154,6 +156,71 @@ class Publication(unittest.TestCase):
         with self.assertRaises(Refus):
             publier(self.neuf, self.publie, '2026-12-31T03:47:00Z')
         self.assertEqual({f.name: f.read_bytes() for f in self.publie.iterdir()}, avant)
+
+
+class Produits(unittest.TestCase):
+    def test_une_collection_autocollant_est_un_tripack(self):
+        nom = 'Ascended Heroes: Charmander Tech Sticker Collection'
+        self.assertEqual(produits.classify(nom, 1083, True), ('tripack', 3))
+        self.assertEqual(produits.detail_of(nom, 'tripack', 'Ascended Heroes'), 'Charmander (autocollants)')
+        # Poképédia et TCGplayer la nomment dans un autre ordre : même type, pour la retrouver.
+        self.assertEqual(
+            produits.pokepedia_kind('Mega Evolution Ascended Heroes Tech Sticker Collection Charmander'), 'tripack'
+        )
+
+    def test_un_lot_de_collections_autocollant_n_est_pas_un_tripack(self):
+        for nom in ('Ascended Heroes: Tech Sticker Collection Display', 'Paldean Fates Tech Sticker Collection Case'):
+            self.assertNotEqual(produits.classify(nom, 1083, True)[0], 'tripack')
+
+    def enrichir(self, produit, lignes, fiches):
+        """Produits d'une extension (me02.5) après lecture des [fiches] de Poképédia : (lignes, photos)."""
+        catalogue = {'me02.5': lignes}
+        with mock.patch.object(produits, 'pokepedia_pages', lambda: fiches):
+            photos = produits.enrich_from_pokepedia(
+                catalogue, [], [produit], {'mega evolution heros transcendants': 'me02.5'}
+            )
+        return catalogue['me02.5'], photos
+
+    def test_un_duopack_relie_a_la_main_prend_la_photo_de_sa_fiche(self):
+        # Cardmarket nomme la carte promo, Poképédia la Championne d'Arène : les noms seuls ne suffisent pas.
+        nom = "Ascended Heroes: Erika's Tangela 2-Pack Blister"
+        fiche = """{{Infobox Produit JCC
+| nom=Collection Méga-Évolution Héros Transcendants Erika
+| image=[[Fichier:Erika.png|250px]]
+| nomen=Mega Evolution Ascended Heroes Collection Erika
+| extension=Méga-Évolution Héros Transcendants
+| nombre de boosters=2
+}}"""
+        lignes, photos = self.enrichir(
+            {'idProduct': 864105, 'name': nom, 'dateAdded': '2025-12-20 00:02:12'},
+            [[864105, 'blister', 2, None, "Erika's Saquedeneu 2-Pack Blister"]],
+            {'Collection Méga-Évolution Héros Transcendants Erika': fiche},
+        )
+        self.assertEqual(
+            lignes, [[864105, 'blister', 2, None, "Erika's Saquedeneu 2-Pack Blister", "Duopack Saquedeneu d'Erika"]]
+        )
+        self.assertEqual(photos, {864105: 'Erika.png'})
+
+    def test_une_fiche_reliee_a_la_main_peut_disparaitre(self):
+        nom = "Ascended Heroes: Erika's Tangela 2-Pack Blister"
+        ligne = [864105, 'blister', 2, None, "Erika's Saquedeneu 2-Pack Blister"]
+        lignes, photos = self.enrichir({'idProduct': 864105, 'name': nom}, [list(ligne)], {})
+        self.assertEqual((lignes, photos), ([ligne], {}))
+
+    def test_une_fiche_sans_nom_anglais_sert_si_elle_est_reliee_a_la_main(self):
+        fiche = """{{Infobox Produit JCC
+| nom=Duopack Tokopiyon
+| image=[[Fichier:Duopack Tokopiyon.png|250px]]
+| nomen=
+| nombre de boosters=2
+}}"""
+        lignes, photos = self.enrichir(
+            {'idProduct': 841987, 'name': 'Tapu Lele Enhanced 2-Pack Blister', 'dateAdded': '2025-08-08 18:47:37'},
+            [[841987, 'blister', 2, None, 'Tokopiyon Enhanced 2-Pack Blister']],
+            {'Duopack Tokopiyon': fiche},
+        )
+        self.assertEqual(lignes[0][5:], ['Duopack Tokopiyon'])
+        self.assertEqual(photos, {841987: 'Duopack Tokopiyon.png'})
 
 
 class Logos(unittest.TestCase):

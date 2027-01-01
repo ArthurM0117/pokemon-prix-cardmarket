@@ -111,6 +111,10 @@ def _classify(name, category, modern, year):
         m = re.search(r'\b(\d+) (sleeved booster|booster box|elite trainer box)', n)
         per = {'sleeved booster': 1, 'booster box': 36, 'elite trainer box': 9 if modern else 8}
         return 'case', (int(m.group(1)) * per[m.group(2)]) if m else None
+    if 'tech sticker' in n and 'display' not in words:
+        # « Collection autocollant réajustable » : trois boosters, une carte promo et des autocollants. Vendue comme
+        # tripack en France, sans que son nom anglais le dise. Son « Display » en contient plusieurs.
+        return 'tripack', 3
     if 'half booster box' in n or re.search(r'\b18 boosters\b', n):
         return 'halfDisplay', 18
     if 'booster box' in n or 'booster display' in n:
@@ -182,6 +186,8 @@ def detail_of(name, kind, english_set):
     if TYPE_WORDS.get(kind):
         rest = re.sub(TYPE_WORDS[kind], '', rest, flags=re.IGNORECASE)
     rest = rest.replace('[', '').replace(']', '').replace('""', '"')
+    if kind == 'tripack':
+        rest = re.sub(r'\btech sticker collection\b', '(autocollants)', rest, flags=re.IGNORECASE)
     rest = re.sub(r'\(\s*\)', '', rest)
     rest = re.sub(r'\s+', ' ', rest)
     rest = re.sub(r' ([:,])', r'\1', rest).strip(' :-–')
@@ -203,6 +209,24 @@ FALLBACK_IMAGE = {'halfDisplay': 'display', 'case': 'display', 'booster': 'boost
 # Photos corrigées à la main (numéro Cardmarket → numéro TCGplayer), quand le rapprochement par les noms se trompe :
 # « MRayquaza EX Premium Collection » (2015) prenait la « Mega Rayquaza ex Premium Tournament Collection » de 2025.
 MANUAL_IMAGES = {286964: 100500}
+
+# Fiches Poképédia reliées à la main (numéro Cardmarket → titre de la fiche), quand les deux noms ont trop peu de mots
+# en commun : Cardmarket nomme la carte promo (« Erika's Tangela »), la fiche la Championne d'Arène (« Erika ») ;
+# « Genie Trio » pour trois Pokémon ; fiche sans nom anglais… Chaque photo a été regardée.
+MANUAL_PAGES = {
+    860563: 'Collection Méga-Évolution Héros Transcendants Okuba',
+    864105: 'Collection Méga-Évolution Héros Transcendants Erika',
+    585929: 'Duopack Regice, Registeel et Regirock',
+    605980: 'Duopack Boréas, Fulguris et Démétéros',
+    669138: 'Duopack Artikodin de Galar, Électhor de Galar et Sulfura de Galar',
+    818378: 'Duopack Félicanis, Fortusimia et Favianos',
+    841987: 'Duopack Tokopiyon',
+    876862: 'Duopack Mystherbe, Ortide et Rafflesia',
+    903835: 'Duopack Ectoplasma, Marshadow et Mimiqui de la Team Rocket',
+}
+
+# Nom français préféré à celui de la fiche : Poképédia appelle « Collection » ces deux duopacks, les boutiques non.
+MANUAL_NAMES = {860563: "Duopack Dodoala d'Okuba", 864105: "Duopack Saquedeneu d'Erika"}
 
 # Seconde passe, sans exiger le même type des deux côtés (Cardmarket range les « Tech Sticker Collection »
 # parmi les blisters, TCGplayer parmi les coffrets) : part des mots distinctifs en commun exigée.
@@ -428,7 +452,8 @@ def booster_contents(wikitext, set_of_page):
 
 
 def pokepedia_products(set_ids_by_name):
-    """Produits de Poképédia : [(nom anglais, nom français, boosters, contenu, année, fichier de la photo)]."""
+    """Produits de Poképédia : [(nom anglais, nom français, boosters, contenu, année, fichier de la photo, titre de la
+    fiche)]. Une fiche sans nom anglais ne sert que si elle est reliée à la main ([MANUAL_PAGES])."""
     def set_of_page(page):
         if page.lower().startswith('série'):
             return None  # « 3 boosters de la série XY » : extensions de toute une série, pas une seule
@@ -442,8 +467,8 @@ def pokepedia_products(set_ids_by_name):
 
     products = []
     for title, wikitext in pokepedia_pages().items():
-        english = infobox_field(wikitext, 'nomen')
-        if not english:
+        english = infobox_field(wikitext, 'nomen') or ''
+        if not english and title not in MANUAL_PAGES.values():
             continue
         boosters = infobox_field(wikitext, 'nombre de boosters') or ''
         boosters = int(boosters) if boosters.isdigit() else None
@@ -460,7 +485,7 @@ def pokepedia_products(set_ids_by_name):
         year = re.search(r'(\d{4})-\d\d-\d\d', date)
         image = re.search(r'\[\[(?:Fichier|File|Image)\s*:\s*([^|\]]+)', infobox_field(wikitext, 'image') or '')
         products.append((strip_wiki(english), french_title(wikitext, title), boosters, contents,
-                         int(year.group(1)) if year else None, image.group(1).strip() if image else None))
+                         int(year.group(1)) if year else None, image.group(1).strip() if image else None, title))
     return products
 
 
@@ -520,7 +545,8 @@ def enrich_from_pokepedia(catalog, other, sealed, set_ids_by_name):
     rejoint celle-ci ; un produit qui en mêle plusieurs garde leur liste (7e colonne : {extension: nombre}, 0 quand
     elles sont au choix). Écrit pokepedia_matches.txt pour vérifier les correspondances."""
     products = pokepedia_products(set_ids_by_name)
-    entries = [(name_tokens(e[0]), pokepedia_kind(e[0]), e) for e in products]
+    entries = [(name_tokens(e[0]), pokepedia_kind(e[0]), e) for e in products if e[0]]
+    by_title = {e[6]: e for e in products}
     by_id = {p['idProduct']: p for p in sealed}
     rows = [(set_id, row) for set_id, rs in catalog.items() for row in rs] + [(None, row) for row in other]
 
@@ -528,6 +554,9 @@ def enrich_from_pokepedia(catalog, other, sealed, set_ids_by_name):
     for set_id, row in rows:
         if row[4].endswith('(vide)'):
             continue  # boîte vendue vide : ni boosters ni contenu, même si sa fiche décrit la boîte pleine
+        if manual := by_title.get(MANUAL_PAGES.get(row[0])):
+            matches[row[0]] = manual
+            continue
         product = by_id[row[0]]
         have = name_tokens(product['name'])
         added = int((product.get('dateAdded') or '0')[:4] or 0)
@@ -560,7 +589,8 @@ def enrich_from_pokepedia(catalog, other, sealed, set_ids_by_name):
         entry = matches.get(row[0])
         if not entry:
             continue
-        english, french, boosters, contents, _, image = entry
+        english, french, boosters, contents, _, image, _ = entry
+        french = MANUAL_NAMES.get(row[0], french)
         notes = []
         # Nom français : seulement pour un produit à lui seul sur sa page (une page pour 8 mini Pokébox ne les
         # distingue pas).

@@ -113,7 +113,7 @@ def _classify(name, category, modern, year):
         return 'case', (int(m.group(1)) * per[m.group(2)]) if m else None
     if 'tech sticker' in n and 'display' not in words:
         # « Collection autocollant réajustable » : trois boosters, une carte promo et des autocollants. Vendue comme
-        # tripack en France, sans que son nom anglais le dise. Son « Display » en contient plusieurs.
+        # tripack en France, sans que son nom anglais le dise. Son « Display » en contient plusieurs : un carton.
         return 'tripack', 3
     if 'half booster box' in n or re.search(r'\b18 boosters\b', n):
         return 'halfDisplay', 18
@@ -126,7 +126,7 @@ def _classify(name, category, modern, year):
         return 'etb', 9 if modern else 8
     if 'blisters' in words:
         words.add('blister')
-    if 'display' in words and ('bundle' in words or 'battle' in words or 'tin' in words or 'blister' in words):
+    if 'display' in words and words & {'bundle', 'battle', 'tin', 'blister', 'sticker'}:
         return 'case', None  # carton de plusieurs produits
     if 'tin' in words or 'tins' in words or category == 1014:
         if re.search(r'\b(set of|bundle|\d+ pack)\b', n):
@@ -208,11 +208,15 @@ FALLBACK_IMAGE = {'halfDisplay': 'display', 'case': 'display', 'booster': 'boost
 
 # Photos corrigées à la main (numéro Cardmarket → numéro TCGplayer), quand le rapprochement par les noms se trompe :
 # « MRayquaza EX Premium Collection » (2015) prenait la « Mega Rayquaza ex Premium Tournament Collection » de 2025.
-MANUAL_IMAGES = {286964: 100500}
+# Cartons de « Tech Sticker Collection » : celui des Destinées de Paldea n'a pas de photo chez TCGplayer (None), celui de
+# Héros Transcendants y porte un autre nom d'extension.
+MANUAL_IMAGES = {286964: 100500, 756233: None, 860564: 681333}
 
 # Fiches Poképédia reliées à la main (numéro Cardmarket → titre de la fiche), quand les deux noms ont trop peu de mots
 # en commun : Cardmarket nomme la carte promo (« Erika's Tangela »), la fiche la Championne d'Arène (« Erika ») ;
-# « Genie Trio » pour trois Pokémon ; fiche sans nom anglais… Chaque photo a été regardée.
+# « Genie Trio » pour trois Pokémon ; fiche sans nom anglais… Ou quand l'année ne colle pas : anciens tripacks ajoutés
+# chez Cardmarket bien après leur sortie. Chaque photo a été regardée. Deux versions chez Cardmarket peuvent avoir la
+# même fiche : il n'existe qu'une version française.
 MANUAL_PAGES = {
     860563: 'Collection Méga-Évolution Héros Transcendants Okuba',
     864105: 'Collection Méga-Évolution Héros Transcendants Erika',
@@ -223,10 +227,37 @@ MANUAL_PAGES = {
     841987: 'Duopack Tokopiyon',
     876862: 'Duopack Mystherbe, Ortide et Rafflesia',
     903835: 'Duopack Ectoplasma, Marshadow et Mimiqui de la Team Rocket',
+    585726: 'Duopack Ronflex, Morpeko et Verpom',
+    725819: 'Duopack Carmadura, Vrombotor et Tomberro',
+    747245: 'Duopack Artikodin, Électhor et Sulfura',
+    776347: 'Duopack Cléopsytra',
+    867795: 'Duopack Raikou',
+    867796: 'Duopack Raikou',
+    899353: 'Duopack Zarude',
+    899366: 'Duopack Zarude',
+    895577: 'Collection Ultra-Premium 30e Anniversaire Journée',
+    895578: 'Collection Ultra-Premium 30e Anniversaire Soirée',
+    586017: 'Tripack SL01 Togedemaru',
+    586018: 'Tripack SL01 Flamiaou',
+    716084: 'Tripack NB10 Genesect',
+    800888: 'Tripack EB04 Ouistempo',
+    927434: 'Tripack NB07 Pingoléon',
+    927435: 'Tripack NB07 Tranchodon',
+    927444: 'Tripack NB08 Feunard',
+    927445: 'Tripack NB08 Pharamp',
+    927453: 'Tripack NB10 Lucario',
 }
 
-# Nom français préféré à celui de la fiche : Poképédia appelle « Collection » ces deux duopacks, les boutiques non.
-MANUAL_NAMES = {860563: "Duopack Dodoala d'Okuba", 864105: "Duopack Saquedeneu d'Erika"}
+# Nom français préféré à celui de la fiche : Poképédia appelle « Collection » les deux premiers, les boutiques non ; les
+# autres sont deux versions d'un même duopack.
+MANUAL_NAMES = {
+    860563: "Duopack Dodoala d'Okuba",
+    864105: "Duopack Saquedeneu d'Erika",
+    867795: 'Duopack Raikou (version 1)',
+    867796: 'Duopack Raikou (version 2)',
+    899353: 'Duopack Zarude (version 1)',
+    899366: 'Duopack Zarude (version 2)',
+}
 
 # Seconde passe, sans exiger le même type des deux côtés (Cardmarket range les « Tech Sticker Collection »
 # parmi les blisters, TCGplayer parmi les coffrets) : part des mots distinctifs en commun exigée.
@@ -592,14 +623,15 @@ def enrich_from_pokepedia(catalog, other, sealed, set_ids_by_name):
         english, french, boosters, contents, _, image, _ = entry
         french = MANUAL_NAMES.get(row[0], french)
         notes = []
-        # Nom français : seulement pour un produit à lui seul sur sa page (une page pour 8 mini Pokébox ne les
-        # distingue pas).
+        # Nom français et photo : seulement pour un produit à lui seul sur sa page (une page pour 8 mini Pokébox ne les
+        # distingue pas), ou relié à la main.
+        sure = uses[id(entry)] == 1 or row[0] in MANUAL_PAGES
         while len(row) < 7:
             row.append(None)
-        if row[1] not in SET_KINDS and uses[id(entry)] == 1:
+        if row[1] not in SET_KINDS and sure:
             row[5] = french
-        # Photo française de la fiche, pour un produit sans photo TCGplayer seul sur sa fiche.
-        if row[3] is None and image and uses[id(entry)] == 1:
+        # Photo française de la fiche, pour un produit sans photo TCGplayer.
+        if row[3] is None and image and sure:
             images[row[0]] = image
             notes.append(f'photo {image}')
         if contents and all(contents.values()):

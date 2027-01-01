@@ -170,14 +170,14 @@ class Produits(unittest.TestCase):
 
     def test_un_lot_de_collections_autocollant_n_est_pas_un_tripack(self):
         for nom in ('Ascended Heroes: Tech Sticker Collection Display', 'Paldean Fates Tech Sticker Collection Case'):
-            self.assertNotEqual(produits.classify(nom, 1083, True)[0], 'tripack')
+            self.assertEqual(produits.classify(nom, 1083, True), ('case', None))
 
-    def enrichir(self, produit, lignes, fiches):
+    def enrichir(self, vendus, lignes, fiches):
         """Produits d'une extension (me02.5) après lecture des [fiches] de Poképédia : (lignes, photos)."""
         catalogue = {'me02.5': lignes}
         with mock.patch.object(produits, 'pokepedia_pages', lambda: fiches):
             photos = produits.enrich_from_pokepedia(
-                catalogue, [], [produit], {'mega evolution heros transcendants': 'me02.5'}
+                catalogue, [], vendus, {'mega evolution heros transcendants': 'me02.5'}
             )
         return catalogue['me02.5'], photos
 
@@ -192,7 +192,7 @@ class Produits(unittest.TestCase):
 | nombre de boosters=2
 }}"""
         lignes, photos = self.enrichir(
-            {'idProduct': 864105, 'name': nom, 'dateAdded': '2025-12-20 00:02:12'},
+            [{'idProduct': 864105, 'name': nom, 'dateAdded': '2025-12-20 00:02:12'}],
             [[864105, 'blister', 2, None, "Erika's Saquedeneu 2-Pack Blister"]],
             {'Collection Méga-Évolution Héros Transcendants Erika': fiche},
         )
@@ -201,10 +201,28 @@ class Produits(unittest.TestCase):
         )
         self.assertEqual(photos, {864105: 'Erika.png'})
 
+    def test_les_deux_versions_d_un_duopack_ont_chacune_leur_nom_et_la_photo(self):
+        # Cardmarket sépare deux versions que Poképédia décrit sur une seule fiche.
+        fiche = """{{Infobox Produit JCC
+| nom=Duopack Raikou
+| image=[[Fichier:Duopack Raikou.png|250px]]
+| nomen=Raikou Two Pack Blister
+| nombre de boosters=2
+}}"""
+        versions = [
+            {'idProduct': n, 'name': f'Mega Evolution Products: Raikou 2-Pack Blister Version {v}'}
+            for n, v in ((867795, 1), (867796, 2))
+        ]
+        lignes, photos = self.enrichir(
+            versions, [[p['idProduct'], 'blister', 2, None, p['name']] for p in versions], {'Duopack Raikou': fiche}
+        )
+        self.assertEqual([ligne[5] for ligne in lignes], ['Duopack Raikou (version 1)', 'Duopack Raikou (version 2)'])
+        self.assertEqual(photos, {867795: 'Duopack Raikou.png', 867796: 'Duopack Raikou.png'})
+
     def test_une_fiche_reliee_a_la_main_peut_disparaitre(self):
         nom = "Ascended Heroes: Erika's Tangela 2-Pack Blister"
         ligne = [864105, 'blister', 2, None, "Erika's Saquedeneu 2-Pack Blister"]
-        lignes, photos = self.enrichir({'idProduct': 864105, 'name': nom}, [list(ligne)], {})
+        lignes, photos = self.enrichir([{'idProduct': 864105, 'name': nom}], [list(ligne)], {})
         self.assertEqual((lignes, photos), ([ligne], {}))
 
     def test_une_fiche_sans_nom_anglais_sert_si_elle_est_reliee_a_la_main(self):
@@ -215,7 +233,7 @@ class Produits(unittest.TestCase):
 | nombre de boosters=2
 }}"""
         lignes, photos = self.enrichir(
-            {'idProduct': 841987, 'name': 'Tapu Lele Enhanced 2-Pack Blister', 'dateAdded': '2025-08-08 18:47:37'},
+            [{'idProduct': 841987, 'name': 'Tapu Lele Enhanced 2-Pack Blister', 'dateAdded': '2025-08-08 18:47:37'}],
             [[841987, 'blister', 2, None, 'Tokopiyon Enhanced 2-Pack Blister']],
             {'Duopack Tokopiyon': fiche},
         )

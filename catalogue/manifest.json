@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2027-01-01T18:05:16Z",
+ "date": "2027-01-01T18:38:25Z",
  "files": {
   "pokepedia_fr.json": {
    "sha256": "cfdbc4afb07761f6ae2b5465e136e590507a7282f59547944c07b8f5be9c7da8",
@@ -11,8 +11,8 @@
    "size": 3926
   },
   "sealed_catalog.json": {
-   "sha256": "0c6b5d053452c480c7706a61eabf3c6e991d313a3c5ea64d3cdcc6849aa73245",
-   "size": 183316
+   "sha256": "a2b431782ff5a3a44e5135cfdd99afbf1bf5ce9af12c4b36d1e0e2d035a71de8",
+   "size": 184542
   },
   "set_codes.json": {
    "sha256": "05b2f1693c3439999b4dcc88d2f45caf28148db5d3f4a3450ee0b50dac67a8a8",
